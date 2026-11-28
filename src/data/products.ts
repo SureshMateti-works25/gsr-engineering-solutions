@@ -359,7 +359,7 @@ export const productsData: ProductItem[] = [
       "Food Processing"
     ],
     "discountBadge": "10% OFF",
-    "imageUrl": "./products/chain-sprockets.png"
+    "imageUrl": "./products/chain-sprockets.png?v=20261129"
   },
   {
     "id": "industrial-fasteners",

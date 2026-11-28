@@ -31,6 +31,7 @@ export const industryDomainsData: IndustryDomain[] = [
     commonProductIds: [
       'rubber-ptfe-gaskets',
       'pu-tubes',
+      'chain-sprockets',
       'pneumatic-fittings',
       'mcb-rccb-elcb',
       'wires-cables',
@@ -68,6 +69,7 @@ export const industryDomainsData: IndustryDomain[] = [
     commonProductIds: [
       'rubber-ptfe-gaskets',
       'industrial-fasteners',
+      'chain-sprockets',
       'u-bolts-clamps',
       'hose-pipes-clamps',
       'fuses-fuse-holders',
@@ -103,6 +105,7 @@ export const industryDomainsData: IndustryDomain[] = [
     ],
     commonProductIds: [
       'couplings',
+      'chain-sprockets',
       'bearings',
       'push-buttons-indicators',
       'wires-cables',
@@ -181,6 +184,7 @@ export const industryDomainsData: IndustryDomain[] = [
     ],
     commonProductIds: [
       'pu-tubes',
+      'chain-sprockets',
       'pneumatic-fittings',
       'speed-controllers',
       'silencers-mufflers',
