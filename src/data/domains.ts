@@ -135,6 +135,8 @@ export const industryDomainsData: IndustryDomain[] = [
       'acb',
       'busbars-copper-aluminium',
       'chain-sprockets',
+      'belts-pulleys-chains-couplings',
+      'transmission-products',
       'ss-sheets-plates',
       'ss-rods-bars'
     ],

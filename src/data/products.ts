@@ -529,7 +529,75 @@ export const productsData: ProductItem[] = [
     "discountBadge": "Special Offer",
     "imageUrl": "./products/industrial-casters-wheels.png"
   },
-  {
+    {
+      "id": "belts-pulleys-chains-couplings",
+      "name": "Belts, Pulleys, Chains & Couplings",
+      "category": "mechanical-items",
+      "subCategory": "Power Transmission & Drive Components",
+      "tagline": "Industrial V-belts, timing belts, taper-lock pulleys, sprockets, roller chains & flexible couplings",
+      "description": "Comprehensive industrial power transmission and mechanical drive components. Authorized dealer for JK Fenner, Ecodrive PLUS, and POLY-F PLUS. Offering premium V-belts, synchronous timing belts, cast iron pulleys, precision sprockets, industrial roller chains, flexible couplings, ball & roller bearings, castor wheels, PTFE sheets/rods, and flow view glass.",
+      "specifications": [
+        "Drive Belts: Classic V-Belts (A, B, C, D, SPZ, SPA, SPB, SPC), Raw Edge Cogged, Poly-V & Synchronous Timing Belts",
+        "Pulleys & Bushings: Cast Iron & Ductile Iron V-Pulleys, Taper Lock Bushings, Multi-Groove & Timing Pulleys",
+        "Chains & Sprockets: British (BS) & American (ANSI) Standard Roller Chains (Simplex, Duplex, Triplex), Platewheels & Bore Sprockets",
+        "Couplings: Flexible Jaw, Tyre Couplings, Star, Pin Bush, Chain & Gear Couplings for shock & vibration damping",
+        "Bearings & Hardware: Deep Groove Ball Bearings, Taper Roller Bearings, Heavy Duty Castor Wheels, PTFE Sheets & Rods, Valves & View Glass",
+        "Brands & Compliance: Authorized Dealer for JK Fenner, Ecodrive PLUS, POLY-F PLUS; ISO 9001 certified manufacturing"
+      ],
+      "brands": [
+        "JK Fenner",
+        "Fenner",
+        "Ecodrive PLUS",
+        "POLY-F PLUS",
+        "SKF Bearings"
+      ],
+      "popular": true,
+      "applications": [
+        "Power Plants & Turbines",
+        "Cement & Heavy Industry",
+        "Chemical Processing",
+        "Textile & Paper Mills",
+        "Conveyor & Material Handling",
+        "Food & Beverage Processing"
+      ],
+      "badge": "Authorized Dealer",
+      "discountBadge": "OEM Direct",
+      "imageUrl": "./products/belts-pulleys-chains-couplings.jpeg"
+    },
+    {
+      "id": "transmission-products",
+      "name": "Powercore Transmission Products",
+      "category": "mechanical-items",
+      "subCategory": "Power Transmission & Couplings",
+      "tagline": "High-torque industrial couplings, timing belts, taper lock pulleys, sprockets & drive accessories",
+      "description": "Heavy-duty power transmission assemblies engineered for high-torque mechanical drives. Features premium POLY-F PLUS V-belts, HTD 8M timing belts, precision taper lock pulleys, sprockets, roller chains, and a complete range of flexible couplings including star, chain, tyre, gear, flexible jaw couplings, and replacement polyurethane rubber spiders.",
+      "specifications": [
+        "Coupling Types: Star Couplings, Chain Couplings, Tyre Couplings, Gear Couplings, Flexible Jaw Couplings",
+        "Coupling Inserts & Spiders: High-grade NBR, Polyurethane & Hytrel elastomeric rubber spiders (oil, heat & wear resistant)",
+        "Pulleys & Bushings: Precision-machined Taper Lock Pulleys, V-Pulleys, Custom Bores & Keyways",
+        "Drive Belts: POLY-F PLUS V-Belts, High-Torque HTD 8M Synchronous Timing Belts",
+        "Chains & Sprockets: High-tensile alloy steel roller chains, induction-hardened teeth sprockets",
+        "Additional Spares: Grid couplings, pin bush, nylon gear, encoder couplings, taper bushes, bolts & anti-vibration pads"
+      ],
+      "brands": [
+        "Powercore Transmission",
+        "Fenner",
+        "POLY-F PLUS",
+        "Elecon"
+      ],
+      "popular": true,
+      "applications": [
+        "Heavy Machinery & Steel Plants",
+        "Crusher & Mining Equipment",
+        "Pumps & Compressor Drives",
+        "Conveyors & Elevators",
+        "Automated Packaging Lines"
+      ],
+      "badge": "Heavy Duty",
+      "discountBadge": "Factory Direct",
+      "imageUrl": "./products/transmission-products.jpeg"
+    },
+{
     "id": "mccb",
     "name": "MCCB (Molded Case Circuit Breakers)",
     "category": "electrical-items",
@@ -1845,7 +1913,7 @@ export const productCategoriesList = [
   {
     "id": "mechanical-items",
     "label": "Mechanical Items",
-    "count": 18,
+    "count": 20,
     "color": "sky",
     "flyerHeader": "MECHANICAL ITEMS"
   },
