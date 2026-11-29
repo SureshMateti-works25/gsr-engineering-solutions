@@ -7,7 +7,9 @@ import {
   Factory, 
   Cpu, 
   Droplets,
-  CheckCircle2
+  CheckCircle2,
+  ShieldCheck,
+  ChevronDown
 } from 'lucide-react';
 import { industryDomainsData } from '../data/domains';
 
@@ -30,19 +32,75 @@ export const Hero: React.FC<HeroProps> = ({
     }
   };
 
-  return (
-    <section id="hero" className="relative pt-6 pb-12 sm:pt-8 sm:pb-16 bg-gradient-to-b from-blue-50/60 via-white to-slate-50 border-b border-slate-200">
-      
-      {/* Subtle Ambient Background */}
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-2/3 max-w-4xl h-48 bg-gradient-to-r from-blue-100/50 via-cyan-100/40 to-amber-100/40 rounded-full blur-3xl pointer-events-none" />
+  const scrollToSelectIndustry = () => {
+    const el = document.getElementById('select-industry');
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  };
 
-      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+  return (
+    <section id="hero" className="relative bg-gradient-to-b from-blue-50/70 via-white to-slate-50 border-b border-slate-200">
+      
+      {/* TOP HERO BRANDING: Logo, Company Name & Mission Statement (Full mobile screen height before scroll/tap) */}
+      <div className="relative min-h-[calc(100svh-4rem)] sm:min-h-0 sm:py-10 lg:py-14 flex flex-col items-center justify-center px-4 sm:px-6 lg:px-8 text-center">
         
-        {/* Simpler, Compact Top Title */}
+        {/* Subtle Ambient Background */}
+        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-3/4 max-w-4xl h-64 bg-gradient-to-r from-blue-100/60 via-cyan-100/50 to-amber-100/50 rounded-full blur-3xl pointer-events-none" />
+
+        <div className="relative z-10 max-w-3xl mx-auto flex flex-col items-center space-y-5 sm:space-y-6">
+          
+          {/* Logo */}
+          <div className="w-28 h-28 sm:w-32 sm:h-32 bg-white rounded-3xl border-2 border-slate-200/80 shadow-xl flex items-center justify-center p-2.5 sm:p-3 transition-transform hover:scale-105">
+            <img 
+              src="./gsr-logo.png?v=20261125-v2" 
+              alt="GSR Engineering Solutions Logo" 
+              className="w-full h-full object-contain"
+            />
+          </div>
+
+          {/* Company Name */}
+          <div className="space-y-2">
+            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black text-slate-900 tracking-tight leading-tight">
+              <span className="text-[#0a2569]">GSR</span> Engineering Solutions
+            </h1>
+            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-50 border border-blue-200 text-[#0a2569] text-[11px] sm:text-xs font-extrabold uppercase tracking-wider">
+              <ShieldCheck className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
+              <span>Industrial Spares • OEM Automation • Turnkey Utilities</span>
+            </div>
+          </div>
+
+          {/* Mission Statement */}
+          <p className="text-sm sm:text-base lg:text-lg text-slate-600 font-medium leading-relaxed max-w-2xl px-1">
+            Empowering manufacturing plants, process refineries, and industrial utilities with 100% genuine OEM components, precision power transmission, and rapid technical support—delivering reliability, zero downtime, and end-to-end engineering excellence.
+          </p>
+
+          {/* Tap / Scroll CTA to Select Industry */}
+          <button
+            type="button"
+            onClick={scrollToSelectIndustry}
+            className="pt-2 group inline-flex flex-col items-center gap-2 focus:outline-none cursor-pointer"
+          >
+            <span className="px-6 py-3 rounded-2xl bg-[#0a2569] hover:bg-blue-800 text-white font-extrabold text-sm shadow-lg shadow-blue-900/20 flex items-center gap-2 transition-all group-hover:scale-105 active:scale-95">
+              <span>Select Your Industry</span>
+              <ChevronDown className="w-4 h-4 animate-bounce" />
+            </span>
+            <span className="text-[11px] font-semibold text-slate-400 sm:hidden">
+              Tap or scroll down to explore industries
+            </span>
+          </button>
+
+        </div>
+      </div>
+
+      {/* SELECT YOUR INDUSTRY SECTION */}
+      <div id="select-industry" className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-12 sm:pt-10 sm:pb-16 border-t border-slate-200/70 scroll-mt-16 sm:scroll-mt-20">
+        
+        {/* Simpler, Compact Section Title */}
         <div className="text-center max-w-2xl mx-auto space-y-2 mb-6 sm:mb-8">
-          <h1 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 tracking-tight">
+          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 tracking-tight">
             Select Your <span className="text-[#0a2569]">Industry</span>
-          </h1>
+          </h2>
 
           <p className="text-xs sm:text-sm text-slate-600 max-w-lg mx-auto">
             Choose your industry to explore certified process components, high-torque machinery spares, and plant maintenance consumables.
@@ -69,9 +127,9 @@ export const Hero: React.FC<HeroProps> = ({
                         <Icon className="w-5 h-5 text-white" />
                       </div>
                       <div>
-                        <h2 className="font-extrabold text-base sm:text-lg text-slate-900 group-hover:text-blue-700 transition-colors line-clamp-1">
+                        <h3 className="font-extrabold text-base sm:text-lg text-slate-900 group-hover:text-blue-700 transition-colors line-clamp-1">
                           {domain.name.split(',')[0]}
-                        </h2>
+                        </h3>
                         <span className="text-[11px] font-bold text-amber-700 bg-amber-50 border border-amber-200 px-2 py-0.5 rounded-md inline-block">
                           {domain.badge}
                         </span>
