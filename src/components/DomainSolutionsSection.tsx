@@ -19,6 +19,7 @@ import {
 import { industryDomainsData } from '../data/domains';
 import { productsData } from '../data/products';
 import type { IndustryDomain, ProductItem } from '../types';
+import { WaterTreatmentSolutionsAccordion } from './WaterTreatmentSolutionsAccordion';
 
 interface DomainSolutionsSectionProps {
   onSelectProduct: (product: ProductItem) => void;
@@ -157,7 +158,11 @@ export const DomainSolutionsSection: React.FC<DomainSolutionsSectionProps> = ({
                 <div className="pt-2">
                   <div className="text-[11px] uppercase tracking-wider text-amber-300 font-bold mb-1.5 flex items-center gap-1">
                     <Sparkles className="w-3 h-3" />
-                    <span>Certified Industry Standards & MOC Compliance:</span>
+                    <span>
+                      {activeDomain.id === 'water-etp-utilities'
+                        ? 'Key Water Treatment Systems & Supplies:'
+                        : 'Certified Industry Standards & MOC Compliance:'}
+                    </span>
                   </div>
                   <div className="flex flex-wrap gap-1.5">
                     {activeDomain.keyStandards.map((std, idx) => (
@@ -206,6 +211,13 @@ export const DomainSolutionsSection: React.FC<DomainSolutionsSectionProps> = ({
               </div>
             </div>
           </div>
+
+          {/* If Water Treatment Domain: Showcase Six Sections with Expand/Collapse */}
+          {activeDomain.id === 'water-etp-utilities' && (
+            <div className="p-6 sm:p-8 pb-0 bg-slate-50/60">
+              <WaterTreatmentSolutionsAccordion />
+            </div>
+          )}
 
           {/* Two Section Comparison: Domain-Specific Products VS Common Plant Essentials */}
           <div className="p-6 sm:p-8 bg-slate-50/60">

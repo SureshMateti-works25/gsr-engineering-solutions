@@ -198,12 +198,20 @@ export const industryDomainsData: IndustryDomain[] = [
     name: 'Water Treatment, ETP/STP & Plant Utilities',
     badge: 'Submersible IP68 & Zero Leakage',
     iconName: 'Droplets',
-    tagline: 'Process butterfly & knife gate valves, SS piping skids, multi-pump cascade drives & hydrostatic transmitters',
+    tagline: 'RO Plants, Water Softeners, RO Membranes & Housings, High-Pressure Dosing Pumps, RO Spares & Water Treatment Chemicals',
     description: 'Turnkey valve, piping, and drive packages for industrial effluent treatment plants (ETP), sewage treatment (STP), reverse osmosis (RO) filtration skids, and municipal water pumping utilities across the four southern & western states.',
     color: 'cyan',
     gradient: 'from-cyan-600 via-teal-600 to-blue-800',
     borderHover: 'hover:border-cyan-500 hover:shadow-cyan-500/20',
-    keyStandards: ['ISO 10631 Resilient Seated Standards', 'AWWA C504 Waterworks Criteria', 'PN 10/16/25 Pressure Ratings', 'IP68 Submersible Enclosures'],
+    bannerImage: './domains/water-treatment-solutions.jpg',
+    keyStandards: [
+      'RO Plants',
+      'Water Softeners',
+      'RO Membranes & Membrane Housings',
+      'High-Pressure & Dosing Pumps',
+      'RO Spares & Accessories',
+      'Water Treatment Chemicals'
+    ],
     hubAreas: [
       'Common Effluent Treatment Plants (CETP) across TS & AP',
       'Chennai CMWSSB & Coastal Desalination Projects (TN)',

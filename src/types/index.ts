@@ -28,6 +28,7 @@ export interface IndustryDomain {
   hubAreas: string[];
   specificProductIds: string[];
   commonProductIds: string[];
+  bannerImage?: string;
 }
 
 export interface ProductItem {

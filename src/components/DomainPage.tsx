@@ -22,6 +22,7 @@ import { industryDomainsData } from '../data/domains';
 import { productsData, productCategoriesList } from '../data/products';
 import { ProductCard } from './ProductCard';
 import { forceScrollToTop } from '../utils/scroll';
+import { WaterTreatmentSolutionsAccordion } from './WaterTreatmentSolutionsAccordion';
 
 interface DomainPageProps {
   domainId: string;
@@ -183,7 +184,11 @@ export const DomainPage: React.FC<DomainPageProps> = ({
                 <div className="pt-2">
                   <div className="text-[11px] uppercase tracking-wider text-amber-300 font-bold mb-2 flex items-center gap-1.5">
                     <Sparkles className="w-3.5 h-3.5" />
-                    <span>Certified Standards & Material Compliance:</span>
+                    <span>
+                      {domain.id === 'water-etp-utilities' 
+                        ? 'Key Water Treatment Systems & Supplies:' 
+                        : 'Certified Standards & Material Compliance:'}
+                    </span>
                   </div>
                   <div className="flex flex-wrap gap-1.5">
                     {domain.keyStandards.map((std, idx) => (
@@ -247,6 +252,11 @@ export const DomainPage: React.FC<DomainPageProps> = ({
             </div>
           </div>
         </div>
+
+        {/* If Water Treatment Domain: Showcase Six Sections with Expand/Collapse */}
+        {domain.id === 'water-etp-utilities' && (
+          <WaterTreatmentSolutionsAccordion />
+        )}
 
         {/* DOMAIN CATALOG CONTROLS */}
         <div className="bg-white rounded-2xl border border-slate-200 p-4 shadow-xs space-y-4">
