@@ -259,9 +259,6 @@ export const brandPartnersData: BrandPartner[] = [
     description: 'Complete range of water treatment products & solutions: Industrial & Commercial RO Plants, Water Softeners, RO Membranes (4040/8040) & Membrane Housings, High-Pressure & Dosing Pumps, RO Spares & Accessories, and Water Treatment Chemicals.',
     popular: true,
     accentColor: '#0284c7',
-    logoUrl: './brands/ecoaquion.svg',
-    phone: '+91 90003 26833',
-    email: 'Operations@ecoaquion.com',
-    location: 'Boduppal, Hyderabad – 500092'
+    logoUrl: './brands/ecoaquion.svg'
   }
 ];
