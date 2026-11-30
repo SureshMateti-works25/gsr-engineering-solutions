@@ -51,12 +51,16 @@ export interface ProductItem {
 
 export interface BrandPartner {
   name: string;
-  category: 'mechanical' | 'electrical' | 'pneumatics' | 'automation' | 'all';
+  category: 'mechanical' | 'electrical' | 'pneumatics' | 'automation' | 'water-treatment' | 'all';
   type: string;
+  tagline?: string;
   description?: string;
   popular?: boolean;
   logoUrl?: string;
   accentColor?: string;
+  phone?: string;
+  email?: string;
+  location?: string;
 }
 
 export interface ServiceItem {

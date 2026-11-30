@@ -248,5 +248,20 @@ export const brandPartnersData: BrandPartner[] = [
     popular: true,
     accentColor: '#b45309',
     logoUrl: './brands/elecon.svg'
+  },
+
+  // ---------------- Water Treatment & RO Systems Partner ----------------
+  {
+    name: 'ECOAQUION WATER TECHNOLOGIES',
+    category: 'water-treatment',
+    type: 'Complete Range of Water Treatment Products & Solutions',
+    tagline: 'Pure Water | Smarter Treatment | Better Performance.',
+    description: 'Complete range of water treatment products & solutions: Industrial & Commercial RO Plants, Water Softeners, RO Membranes (4040/8040) & Membrane Housings, High-Pressure & Dosing Pumps, RO Spares & Accessories, and Water Treatment Chemicals.',
+    popular: true,
+    accentColor: '#0284c7',
+    logoUrl: './brands/ecoaquion.svg',
+    phone: '+91 90003 26833',
+    email: 'Operations@ecoaquion.com',
+    location: 'Boduppal, Hyderabad – 500092'
   }
 ];

@@ -16,13 +16,17 @@ import {
   Send,
   Package,
   X,
-  Layers
+  Layers,
+  Droplets,
+  Mail,
+  MapPin
 } from 'lucide-react';
 import type { ProductItem, RfqItem, BrandPartner } from '../types';
 import { brandPartnersData } from '../data/brands';
 import { productsData } from '../data/products';
 import { BrandLogo } from './BrandLogo';
 import { ProductCard } from './ProductCard';
+import { WaterTreatmentSolutionsAccordion } from './WaterTreatmentSolutionsAccordion';
 import { forceScrollToTop } from '../utils/scroll';
 
 interface BrandsPageProps {
@@ -33,7 +37,7 @@ interface BrandsPageProps {
   onSelectProduct?: (product: ProductItem) => void;
 }
 
-type CategoryTab = 'all' | 'electrical' | 'pneumatics' | 'mechanical';
+type CategoryTab = 'all' | 'electrical' | 'pneumatics' | 'mechanical' | 'water-treatment';
 
 // Map of canonical brand keywords for robust 100% accurate product association
 const brandKeyMap: Record<string, string[]> = {
@@ -63,7 +67,8 @@ const brandKeyMap: Record<string, string[]> = {
   'JSW Steel': ['jsw'],
   'SKF Bearings': ['skf'],
   'Fenner': ['fenner'],
-  'Elecon': ['elecon']
+  'Elecon': ['elecon'],
+  'ECOAQUION WATER TECHNOLOGIES': ['ecoaquion', 'water treatment']
 };
 
 export const BrandsPage: React.FC<BrandsPageProps> = ({
@@ -122,6 +127,7 @@ export const BrandsPage: React.FC<BrandsPageProps> = ({
       electrical: brandPartnersData.filter(b => b.category === 'electrical').length,
       pneumatics: brandPartnersData.filter(b => b.category === 'pneumatics').length,
       mechanical: brandPartnersData.filter(b => b.category === 'mechanical').length,
+      waterTreatment: brandPartnersData.filter(b => b.category === 'water-treatment').length,
     };
   }, []);
 
@@ -165,6 +171,8 @@ export const BrandsPage: React.FC<BrandsPageProps> = ({
         return { label: 'Pneumatics & Fluid Power', icon: Wind, color: 'bg-sky-100 text-sky-800 border-sky-200' };
       case 'mechanical':
         return { label: 'Mechanical & Steel', icon: Cog, color: 'bg-emerald-100 text-emerald-800 border-emerald-200' };
+      case 'water-treatment':
+        return { label: 'Water Treatment & RO', icon: Droplets, color: 'bg-cyan-100 text-cyan-800 border-cyan-200' };
       default:
         return { label: 'Industrial Sourcing', icon: Award, color: 'bg-slate-100 text-slate-800 border-slate-200' };
     }
@@ -321,6 +329,17 @@ export const BrandsPage: React.FC<BrandsPageProps> = ({
                 <Cog className="w-3.5 h-3.5" />
                 <span>Mechanical ({counts.mechanical})</span>
               </button>
+              <button
+                onClick={() => setSelectedCategory('water-treatment')}
+                className={`px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all flex items-center gap-1.5 cursor-pointer ${
+                  selectedCategory === 'water-treatment'
+                    ? 'bg-cyan-600 text-white shadow-md'
+                    : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+                }`}
+              >
+                <Droplets className="w-3.5 h-3.5" />
+                <span>Water Treatment ({counts.waterTreatment})</span>
+              </button>
             </div>
 
             {/* Instant Search Bar */}
@@ -372,16 +391,47 @@ export const BrandsPage: React.FC<BrandsPageProps> = ({
                     <span>Authorized OEM Partner</span>
                   </div>
 
-                  <h2 className="text-2xl sm:text-3xl font-black tracking-tight text-white flex items-center gap-3">
+                  <h2 className="text-2xl sm:text-3xl font-black tracking-tight text-white flex flex-wrap items-center gap-3">
                     <span>{selectedBrand.name} Products</span>
                     <span className="px-2.5 py-0.5 rounded-full bg-blue-500/30 text-blue-200 text-xs sm:text-sm font-bold border border-blue-400/40">
-                      {selectedBrandProducts.length} Items Available
+                      {selectedBrand.name === 'ECOAQUION WATER TECHNOLOGIES'
+                        ? '6 Water Treatment Solutions'
+                        : `${selectedBrandProducts.length} Items Available`}
                     </span>
                   </h2>
 
                   <p className="text-xs sm:text-sm text-slate-200 mt-1 max-w-2xl line-clamp-2">
                     {selectedBrand.description || selectedBrand.type}
                   </p>
+
+                  {(selectedBrand.phone || selectedBrand.email || selectedBrand.location) && (
+                    <div className="mt-2.5 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-cyan-200 font-semibold">
+                      {selectedBrand.phone && (
+                        <a
+                          href={`tel:${selectedBrand.phone.replace(/[^+\d]/g, '')}`}
+                          className="inline-flex items-center gap-1.5 hover:text-white transition-colors"
+                        >
+                          <PhoneCall className="w-3.5 h-3.5 text-emerald-300" />
+                          <span>{selectedBrand.phone}</span>
+                        </a>
+                      )}
+                      {selectedBrand.email && (
+                        <a
+                          href={`mailto:${selectedBrand.email}`}
+                          className="inline-flex items-center gap-1.5 hover:text-white transition-colors"
+                        >
+                          <Mail className="w-3.5 h-3.5 text-cyan-300" />
+                          <span>{selectedBrand.email}</span>
+                        </a>
+                      )}
+                      {selectedBrand.location && (
+                        <span className="inline-flex items-center gap-1.5 text-slate-300">
+                          <MapPin className="w-3.5 h-3.5 text-amber-300" />
+                          <span>{selectedBrand.location}</span>
+                        </span>
+                      )}
+                    </div>
+                  )}
                 </div>
               </div>
 
@@ -429,7 +479,24 @@ export const BrandsPage: React.FC<BrandsPageProps> = ({
                 </div>
               </div>
 
-              {selectedBrandProducts.length === 0 ? (
+              {selectedBrand.name === 'ECOAQUION WATER TECHNOLOGIES' ? (
+                <div className="space-y-6">
+                  <WaterTreatmentSolutionsAccordion />
+                  {selectedBrandProducts.length > 0 && (
+                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+                      {selectedBrandProducts.map((product) => (
+                        <ProductCard
+                          key={product.id}
+                          product={product}
+                          isInRfq={rfqList.some(r => r.product.id === product.id)}
+                          onToggleRfq={onToggleRfq}
+                          onSelectProduct={onSelectProduct}
+                        />
+                      ))}
+                    </div>
+                  )}
+                </div>
+              ) : selectedBrandProducts.length === 0 ? (
                 <div className="p-12 text-center bg-white rounded-2xl border border-slate-200">
                   <Package className="w-10 h-10 text-slate-300 mx-auto mb-2" />
                   <div className="text-sm font-bold text-slate-700">Custom Order Line for {selectedBrand.name}</div>
@@ -546,7 +613,7 @@ export const BrandsPage: React.FC<BrandsPageProps> = ({
                         {/* Product Count Badge */}
                         <div className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-blue-50 text-blue-700 text-[10px] font-extrabold border border-blue-200">
                           <Package className="w-2.5 h-2.5 text-blue-600" />
-                          <span>{productCount} Products</span>
+                          <span>{brand.name === 'ECOAQUION WATER TECHNOLOGIES' ? '6 Solutions' : `${productCount} Products`}</span>
                         </div>
                       </div>
                     </div>
@@ -571,6 +638,31 @@ export const BrandsPage: React.FC<BrandsPageProps> = ({
                       <p className="mt-2 text-xs text-slate-600 line-clamp-2 leading-relaxed">
                         {brand.description}
                       </p>
+
+                      {(brand.phone || brand.email) && (
+                        <div className="mt-2.5 pt-2 border-t border-slate-100 flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] font-semibold text-slate-600">
+                          {brand.phone && (
+                            <a
+                              href={`tel:${brand.phone.replace(/[^+\d]/g, '')}`}
+                              onClick={(e) => e.stopPropagation()}
+                              className="inline-flex items-center gap-1 text-blue-700 hover:underline"
+                            >
+                              <PhoneCall className="w-3 h-3 shrink-0" />
+                              <span>{brand.phone}</span>
+                            </a>
+                          )}
+                          {brand.email && (
+                            <a
+                              href={`mailto:${brand.email}`}
+                              onClick={(e) => e.stopPropagation()}
+                              className="inline-flex items-center gap-1 text-cyan-700 hover:underline"
+                            >
+                              <Mail className="w-3 h-3 shrink-0" />
+                              <span>{brand.email}</span>
+                            </a>
+                          )}
+                        </div>
+                      )}
                     </div>
                   </div>
 
@@ -584,7 +676,13 @@ export const BrandsPage: React.FC<BrandsPageProps> = ({
                     }`}>
                       <span className="flex items-center gap-1.5">
                         <Package className="w-3.5 h-3.5" />
-                        <span>{isSelected ? 'Viewing Products' : `View ${productCount} Products`}</span>
+                        <span>
+                          {isSelected
+                            ? 'Viewing Solutions'
+                            : brand.name === 'ECOAQUION WATER TECHNOLOGIES'
+                              ? 'View 6 Water Treatment Solutions'
+                              : `View ${productCount} Products`}
+                        </span>
                       </span>
                       <ChevronRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
                     </div>

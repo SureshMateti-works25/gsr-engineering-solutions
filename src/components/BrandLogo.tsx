@@ -49,7 +49,9 @@ const LOCAL_OEM_LOGOS: Record<string, string> = {
   'skf bearings': './brands/skf.svg',
   'skf': './brands/skf.svg',
   'fenner': './brands/fenner.svg',
-  'elecon': './brands/elecon.svg'
+  'elecon': './brands/elecon.svg',
+  'ecoaquion': './brands/ecoaquion.svg',
+  'ecoaquion water technologies': './brands/ecoaquion.svg'
 };
 
 export const BrandLogo: React.FC<BrandLogoProps> = ({
